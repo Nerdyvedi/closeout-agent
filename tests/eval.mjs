@@ -1,0 +1,15 @@
+import {readFileSync,writeFileSync} from "node:fs";
+import {strict as assert} from "node:assert";
+import {assess} from "../dist/engine.mjs";
+const data=JSON.parse(readFileSync(new URL("../dist/fixtures.json",import.meta.url)));
+const results=data.fixtures.map(({case:c,expected})=>{let result=assess(c);return {case:c.case_id,scenario:c.name,expected,actual:result.status,correct:expected===result.status,issues:result.issues.map(i=>i.code)}});
+const report={total:results.length,passed:results.filter(x=>x.correct).length,false_ready:results.filter(x=>x.actual==="READY_FOR_REVIEW"&&x.expected!=="READY_FOR_REVIEW").length,expected_non_ready:results.filter(x=>x.expected!=="READY_FOR_REVIEW").length,results};
+const c=data.fixtures.find(x=>x.case.case_id==="C02").case;
+assert.equal(assess(c).status,"AWAITING_EVIDENCE");
+assert.equal(assess(c,[{id:"September.csv",csv:data.sample_attachment}]).status,"READY_FOR_REVIEW");
+assert.notEqual(assess(c,[{id:"Assertion.txt",csv:"September payroll was 40000."}]).status,"READY_FOR_REVIEW");
+report.transition_checks=3;
+report.scope="Authored synthetic readiness fixtures; deterministic JS checks only. Not a live LLM benchmark.";
+writeFileSync(new URL("../dist/evaluation.json",import.meta.url),JSON.stringify(report,null,2));
+assert.equal(report.passed,report.total);assert.equal(report.false_ready,0);
+console.log(JSON.stringify({passed:report.passed,total:report.total,false_ready:report.false_ready,non_ready:report.expected_non_ready,transitions:report.transition_checks},null,2));

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Evidence-first construction insurance closeout. Interactive synthetic case study and reproducible evaluation.">
+<title>Closeout Agent — Construction insurance case desk</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="mast"><div class="brand"><span class="brandmark" aria-hidden="true">C<span>✓</span></span><div>Closeout Agent<small>Construction insurance</small></div></div><div class="links"><a href="https://github.com/Nerdyvedi/closeout-agent" target="_blank" rel="noopener">Source code</a><span class="tag">Synthetic demo</span></div></header>
+<main>
+<section class="intro"><div><p class="eyebrow">Insurance operations / closeout</p><h1>From unresolved payroll<br class="desktop"> to a review-ready file.</h1><p class="lead">Check evidence, resolve exceptions and prepare a subcontractor’s closeout for human review. No coverage or payment decisions.</p></div><aside class="how"><div class="howtop"><span class="eyebrow">Try the case</span><button id="resetTop" class="linkbtn">Reset</button></div><ol><li>Review the missing September report.</li><li>Load the contractor's reply and evidence.</li><li>Verify the report and see the decision change.</li></ol></aside></section>
+<div class="casebar"><div><label for="cases">Synthetic case</label><select id="cases"></select></div><div class="quick"><span class="small">Evaluation suite</span><strong id="evalHead">—</strong><span class="small">deterministic checks</span></div></div>
+<p id="error" role="alert" hidden></p>
+<div class="layout">
+<div class="stack">
+<section class="card case-overview"><div class="row"><div><p class="eyebrow">Contract SYN-042</p><h2 id="contractor">Loading case…</h2><p id="project" class="secondary"></p></div><span id="status" class="badge wait">Loading</span></div><div class="stats"><div><span>Declared payroll</span><strong id="declared">—</strong></div><div><span>Verified payroll</span><strong id="verified">—</strong></div><div><span>Unreconciled difference</span><strong id="difference" class="warm">—</strong></div></div><div class="progress" role="progressbar" aria-label="Reporting months supported" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressFill"></div></div><p class="secondary" id="progressLabel"></p></section>
+<section class="card"><div class="row"><h2>Monthly payroll evidence</h2><span id="monthCount" class="secondary"></span></div><div class="table-wrap"><table><thead><tr><th>Reporting month</th><th class="money">Verified payroll</th><th>Supporting record</th></tr></thead><tbody id="periods"></tbody></table></div></section>
+<section class="card"><div class="row"><h2>Exceptions</h2><span id="exceptionCount" class="badge neutral"></span></div><div id="issues"></div></section>
+<section class="card"><div class="row"><h2>Audit trail</h2><button id="download" class="linkbtn">Download evidence JSON</button></div><div id="audit"></div></section>
+</div>
+<div class="stack">
+<section class="card workbench"><div class="row"><h2>Resolve the exception</h2><span class="label">Simulated inbox</span></div><div id="request-box"><label>Generated follow-up · draft only</label><pre id="request"></pre></div><div class="control-row"><button id="sample" class="button ghost">Load sample reply + CSV</button><button id="clear" class="linkbtn">Clear</button></div><label for="reply">Contractor reply</label><textarea id="reply" placeholder="Synthetic reply text…"></textarea><label for="attachment">Supporting payroll CSV</label><textarea id="attachment" class="csv" spellcheck="false" placeholder="contract_id,project_id,period,class_code,payroll,worker_hours"></textarea><div class="actionrow"><button id="assess" class="button primary">Verify evidence</button><button id="interpret" class="button ghost">Triage reply</button></div><p id="advice" class="advice" hidden></p><p class="secondary note">Browser-local checks. Reply triage uses simple rules, not a live model. Text alone cannot clear an exception.</p></section>
+<section class="card"><h2>Evaluation</h2><div class="evstats"><div><strong id="pass">—</strong><span>Expected decisions matched</span></div><div><strong id="falseReady">—</strong><span>False-ready cases</span></div></div><p class="secondary">Authored synthetic fixtures. This is a deterministic evaluation, not an AI accuracy benchmark.</p><details><summary>View all 25 scenarios</summary><div id="evalList"></div></details></section>
+<section class="card boundary"><h2>Review boundary</h2><p>Readiness is not approval. An administrator still reviews the evidence and the insurer performs its audit.</p><p class="secondary">This independent prototype does not send communications, authenticate documents, alter policies or calculate premiums.</p><a href="https://media.edlio.net/cb7654ce/164cd5ba/b6b6c283/cd872193a0534164afeedad2646ca695?_=OCIP+WTW+MANUAL+07.24.26.pdf#page=13" target="_blank" rel="noopener">Public programme manual · printed pp. 12–14</a></section>
+</div>
+</div>
+<section class="impact"><div><p class="eyebrow">Illustrative operational impact</p><h2>Reduce the time spent chasing records.</h2><p class="secondary">Adjust assumptions to estimate gross labour capacity. Not observed customer performance or realised cash savings; excludes implementation and operating costs.</p></div><div class="calc"><label>Monthly cases <output id="nOut">500</output><input type="range" min="100" max="1500" step="50" value="500" id="n"></label><label>Minutes saved per case <output id="mOut">22</output><input type="range" min="0" max="45" value="22" id="minutes"></label><label>Hourly labour cost <output id="costOut">$40</output><input type="range" min="20" max="100" step="5" value="40" id="cost"></label><div class="impact-result"><span>Annual gross capacity value</span><strong id="impact">$88,000</strong><span id="hours">2,200 hours/year</span></div></div></section>
+<footer>Independent portfolio prototype · Not affiliated with Pace, WTW or LAUSD. All case records are synthetic.</footer>
+</main>
+<script type="module" src="./app.mjs"></script>
+</body></html>

@@ -1,0 +1,275 @@
+{
+  "total": 25,
+  "passed": 25,
+  "false_ready": 0,
+  "expected_non_ready": 21,
+  "results": [
+    {
+      "case": "C01",
+      "scenario": "Complete — matching reports",
+      "expected": "READY_FOR_REVIEW",
+      "actual": "READY_FOR_REVIEW",
+      "correct": true,
+      "issues": []
+    },
+    {
+      "case": "C02",
+      "scenario": "September report missing",
+      "expected": "AWAITING_EVIDENCE",
+      "actual": "AWAITING_EVIDENCE",
+      "correct": true,
+      "issues": [
+        "missing_period"
+      ]
+    },
+    {
+      "case": "C03",
+      "scenario": "Completion notice missing",
+      "expected": "AWAITING_EVIDENCE",
+      "actual": "AWAITING_EVIDENCE",
+      "correct": true,
+      "issues": [
+        "missing_notice"
+      ]
+    },
+    {
+      "case": "C04",
+      "scenario": "Final declaration absent",
+      "expected": "AWAITING_EVIDENCE",
+      "actual": "AWAITING_EVIDENCE",
+      "correct": true,
+      "issues": [
+        "missing_final"
+      ]
+    },
+    {
+      "case": "C05",
+      "scenario": "Incorrect project",
+      "expected": "NEEDS_REVIEW",
+      "actual": "NEEDS_REVIEW",
+      "correct": true,
+      "issues": [
+        "wrong_project",
+        "missing_period"
+      ]
+    },
+    {
+      "case": "C06",
+      "scenario": "Wrong contract",
+      "expected": "NEEDS_REVIEW",
+      "actual": "NEEDS_REVIEW",
+      "correct": true,
+      "issues": [
+        "wrong_contract",
+        "missing_period"
+      ]
+    },
+    {
+      "case": "C07",
+      "scenario": "Identical duplicate",
+      "expected": "READY_FOR_REVIEW",
+      "actual": "READY_FOR_REVIEW",
+      "correct": true,
+      "issues": []
+    },
+    {
+      "case": "C08",
+      "scenario": "Conflicting revision",
+      "expected": "NEEDS_REVIEW",
+      "actual": "NEEDS_REVIEW",
+      "correct": true,
+      "issues": [
+        "conflicting_report",
+        "missing_period"
+      ]
+    },
+    {
+      "case": "C09",
+      "scenario": "Total mismatch",
+      "expected": "NEEDS_REVIEW",
+      "actual": "NEEDS_REVIEW",
+      "correct": true,
+      "issues": [
+        "total_mismatch"
+      ]
+    },
+    {
+      "case": "C10",
+      "scenario": "Explicit zero-work month",
+      "expected": "READY_FOR_REVIEW",
+      "actual": "READY_FOR_REVIEW",
+      "correct": true,
+      "issues": []
+    },
+    {
+      "case": "C11",
+      "scenario": "Zero payroll with hours",
+      "expected": "NEEDS_REVIEW",
+      "actual": "NEEDS_REVIEW",
+      "correct": true,
+      "issues": [
+        "inconsistent_zero",
+        "missing_period"
+      ]
+    },
+    {
+      "case": "C12",
+      "scenario": "Missing class code",
+      "expected": "NEEDS_REVIEW",
+      "actual": "NEEDS_REVIEW",
+      "correct": true,
+      "issues": [
+        "missing_class",
+        "missing_period"
+      ]
+    },
+    {
+      "case": "C13",
+      "scenario": "Unrecognised class code",
+      "expected": "NEEDS_REVIEW",
+      "actual": "NEEDS_REVIEW",
+      "correct": true,
+      "issues": [
+        "unknown_class",
+        "missing_period"
+      ]
+    },
+    {
+      "case": "C14",
+      "scenario": "Two approved class codes",
+      "expected": "READY_FOR_REVIEW",
+      "actual": "READY_FOR_REVIEW",
+      "correct": true,
+      "issues": []
+    },
+    {
+      "case": "C15",
+      "scenario": "Period outside contract",
+      "expected": "NEEDS_REVIEW",
+      "actual": "NEEDS_REVIEW",
+      "correct": true,
+      "issues": [
+        "outside_period"
+      ]
+    },
+    {
+      "case": "C16",
+      "scenario": "Negative payroll",
+      "expected": "NEEDS_REVIEW",
+      "actual": "NEEDS_REVIEW",
+      "correct": true,
+      "issues": [
+        "bad_row",
+        "missing_period"
+      ]
+    },
+    {
+      "case": "C17",
+      "scenario": "NaN payroll",
+      "expected": "NEEDS_REVIEW",
+      "actual": "NEEDS_REVIEW",
+      "correct": true,
+      "issues": [
+        "bad_row",
+        "missing_period"
+      ]
+    },
+    {
+      "case": "C18",
+      "scenario": "Invalid header",
+      "expected": "NEEDS_REVIEW",
+      "actual": "NEEDS_REVIEW",
+      "correct": true,
+      "issues": [
+        "invalid_document",
+        "missing_period"
+      ]
+    },
+    {
+      "case": "C19",
+      "scenario": "Enrollment unconfirmed",
+      "expected": "NEEDS_REVIEW",
+      "actual": "NEEDS_REVIEW",
+      "correct": true,
+      "issues": [
+        "not_enrolled"
+      ]
+    },
+    {
+      "case": "C20",
+      "scenario": "Invalid contract dates",
+      "expected": "NEEDS_REVIEW",
+      "actual": "NEEDS_REVIEW",
+      "correct": true,
+      "issues": [
+        "invalid_dates",
+        "outside_period",
+        "outside_period",
+        "outside_period",
+        "total_mismatch"
+      ]
+    },
+    {
+      "case": "C21",
+      "scenario": "No authoritative class list",
+      "expected": "NEEDS_REVIEW",
+      "actual": "NEEDS_REVIEW",
+      "correct": true,
+      "issues": [
+        "missing_codes",
+        "unknown_class",
+        "unknown_class",
+        "unknown_class",
+        "missing_period",
+        "missing_period",
+        "missing_period"
+      ]
+    },
+    {
+      "case": "C22",
+      "scenario": "Invalid hours",
+      "expected": "NEEDS_REVIEW",
+      "actual": "NEEDS_REVIEW",
+      "correct": true,
+      "issues": [
+        "bad_row",
+        "missing_period"
+      ]
+    },
+    {
+      "case": "C23",
+      "scenario": "Missing report but total matches",
+      "expected": "AWAITING_EVIDENCE",
+      "actual": "AWAITING_EVIDENCE",
+      "correct": true,
+      "issues": [
+        "missing_period"
+      ]
+    },
+    {
+      "case": "C24",
+      "scenario": "Sub-cent payroll",
+      "expected": "NEEDS_REVIEW",
+      "actual": "NEEDS_REVIEW",
+      "correct": true,
+      "issues": [
+        "bad_row",
+        "missing_period"
+      ]
+    },
+    {
+      "case": "C25",
+      "scenario": "No data, declaration zero",
+      "expected": "AWAITING_EVIDENCE",
+      "actual": "AWAITING_EVIDENCE",
+      "correct": true,
+      "issues": [
+        "missing_period",
+        "missing_period",
+        "missing_period"
+      ]
+    }
+  ],
+  "transition_checks": 3,
+  "scope": "Authored synthetic readiness fixtures; deterministic JS checks only. Not a live LLM benchmark."
+}

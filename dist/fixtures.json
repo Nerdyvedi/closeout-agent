@@ -1,0 +1,844 @@
+{
+  "fixtures": [
+    {
+      "case": {
+        "case_id": "C01",
+        "name": "Complete \u2014 matching reports",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "100000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "September.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,5190,40000,400\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          }
+        ]
+      },
+      "expected": "READY_FOR_REVIEW"
+    },
+    {
+      "case": {
+        "case_id": "C02",
+        "name": "September report missing",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "100000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          }
+        ]
+      },
+      "expected": "AWAITING_EVIDENCE"
+    },
+    {
+      "case": {
+        "case_id": "C03",
+        "name": "Completion notice missing",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": false,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "100000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "September.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,5190,40000,400\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          }
+        ]
+      },
+      "expected": "AWAITING_EVIDENCE"
+    },
+    {
+      "case": {
+        "case_id": "C04",
+        "name": "Final declaration absent",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": null,
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "September.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,5190,40000,400\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          }
+        ]
+      },
+      "expected": "AWAITING_EVIDENCE"
+    },
+    {
+      "case": {
+        "case_id": "C05",
+        "name": "Incorrect project",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "100000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          },
+          {
+            "id": "Wrong-project.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,OTHER-SITE,2026-09,5190,40000,400\r\n"
+          }
+        ]
+      },
+      "expected": "NEEDS_REVIEW"
+    },
+    {
+      "case": {
+        "case_id": "C06",
+        "name": "Wrong contract",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "100000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          },
+          {
+            "id": "Wrong-contract.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-999,SYN-RIVERSIDE,2026-09,5190,40000,400\r\n"
+          }
+        ]
+      },
+      "expected": "NEEDS_REVIEW"
+    },
+    {
+      "case": {
+        "case_id": "C07",
+        "name": "Identical duplicate",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "100000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "September.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,5190,40000,400\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          },
+          {
+            "id": "Duplicate.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,5190,40000,400\r\n"
+          }
+        ]
+      },
+      "expected": "READY_FOR_REVIEW"
+    },
+    {
+      "case": {
+        "case_id": "C08",
+        "name": "Conflicting revision",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "100000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "September.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,5190,40000,400\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          },
+          {
+            "id": "Revision.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,5190,41000,400\r\n"
+          }
+        ]
+      },
+      "expected": "NEEDS_REVIEW"
+    },
+    {
+      "case": {
+        "case_id": "C09",
+        "name": "Total mismatch",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "99000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "September.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,5190,40000,400\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          }
+        ]
+      },
+      "expected": "NEEDS_REVIEW"
+    },
+    {
+      "case": {
+        "case_id": "C10",
+        "name": "Explicit zero-work month",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "60000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          },
+          {
+            "id": "Zero.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,5190,0,0\r\n"
+          }
+        ]
+      },
+      "expected": "READY_FOR_REVIEW"
+    },
+    {
+      "case": {
+        "case_id": "C11",
+        "name": "Zero payroll with hours",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "100000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          },
+          {
+            "id": "Zero-invalid.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,5190,0,400\r\n"
+          }
+        ]
+      },
+      "expected": "NEEDS_REVIEW"
+    },
+    {
+      "case": {
+        "case_id": "C12",
+        "name": "Missing class code",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "100000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          },
+          {
+            "id": "No-class.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,,40000,400\r\n"
+          }
+        ]
+      },
+      "expected": "NEEDS_REVIEW"
+    },
+    {
+      "case": {
+        "case_id": "C13",
+        "name": "Unrecognised class code",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "100000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          },
+          {
+            "id": "Unknown-class.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,9999,40000,400\r\n"
+          }
+        ]
+      },
+      "expected": "NEEDS_REVIEW"
+    },
+    {
+      "case": {
+        "case_id": "C14",
+        "name": "Two approved class codes",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "100000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          },
+          {
+            "id": "Two-classes.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,5190,30000,350\r\nSYN-042,SYN-RIVERSIDE,2026-09,8810,10000,90\r\n"
+          }
+        ]
+      },
+      "expected": "READY_FOR_REVIEW"
+    },
+    {
+      "case": {
+        "case_id": "C15",
+        "name": "Period outside contract",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "100000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "September.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,5190,40000,400\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          },
+          {
+            "id": "July.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-07,5190,5000,30\r\n"
+          }
+        ]
+      },
+      "expected": "NEEDS_REVIEW"
+    },
+    {
+      "case": {
+        "case_id": "C16",
+        "name": "Negative payroll",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "100000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          },
+          {
+            "id": "Negative.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,5190,-40000,400\r\n"
+          }
+        ]
+      },
+      "expected": "NEEDS_REVIEW"
+    },
+    {
+      "case": {
+        "case_id": "C17",
+        "name": "NaN payroll",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "100000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          },
+          {
+            "id": "NaN.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,5190,NaN,400\r\n"
+          }
+        ]
+      },
+      "expected": "NEEDS_REVIEW"
+    },
+    {
+      "case": {
+        "case_id": "C18",
+        "name": "Invalid header",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "100000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          },
+          {
+            "id": "Broken.csv",
+            "csv": "amount,month\n40000,September"
+          }
+        ]
+      },
+      "expected": "NEEDS_REVIEW"
+    },
+    {
+      "case": {
+        "case_id": "C19",
+        "name": "Enrollment unconfirmed",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "unknown",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "100000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "September.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,5190,40000,400\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          }
+        ]
+      },
+      "expected": "NEEDS_REVIEW"
+    },
+    {
+      "case": {
+        "case_id": "C20",
+        "name": "Invalid contract dates",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-11-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "100000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "September.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,5190,40000,400\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          }
+        ]
+      },
+      "expected": "NEEDS_REVIEW"
+    },
+    {
+      "case": {
+        "case_id": "C21",
+        "name": "No authoritative class list",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [],
+        "declared_final_payroll": "100000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "September.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,5190,40000,400\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          }
+        ]
+      },
+      "expected": "NEEDS_REVIEW"
+    },
+    {
+      "case": {
+        "case_id": "C22",
+        "name": "Invalid hours",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "100000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          },
+          {
+            "id": "Hours.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,5190,40000,infinite\r\n"
+          }
+        ]
+      },
+      "expected": "NEEDS_REVIEW"
+    },
+    {
+      "case": {
+        "case_id": "C23",
+        "name": "Missing report but total matches",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "60000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          }
+        ]
+      },
+      "expected": "AWAITING_EVIDENCE"
+    },
+    {
+      "case": {
+        "case_id": "C24",
+        "name": "Sub-cent payroll",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "100000.00",
+        "documents": [
+          {
+            "id": "August.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-08,5190,40000,420\r\n"
+          },
+          {
+            "id": "October.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-10,5190,20000,220\r\n"
+          },
+          {
+            "id": "Fraction.csv",
+            "csv": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,5190,40000.001,400\r\n"
+          }
+        ]
+      },
+      "expected": "NEEDS_REVIEW"
+    },
+    {
+      "case": {
+        "case_id": "C25",
+        "name": "No data, declaration zero",
+        "contractor": "Apex Electrical (synthetic)",
+        "project": "Riverside School Renovation (synthetic)",
+        "contract_id": "SYN-042",
+        "project_id": "SYN-RIVERSIDE",
+        "start_date": "2026-08-01",
+        "completion_date": "2026-10-31",
+        "notice_received": true,
+        "enrollment_status": "enrolled",
+        "approved_codes": [
+          "5190",
+          "8810"
+        ],
+        "declared_final_payroll": "0.00",
+        "documents": []
+      },
+      "expected": "AWAITING_EVIDENCE"
+    }
+  ],
+  "sample_reply": "Hi team, September is attached, for Riverside only. Sorry for the delay.",
+  "sample_attachment": "contract_id,project_id,period,class_code,payroll,worker_hours\r\nSYN-042,SYN-RIVERSIDE,2026-09,5190,40000,400\r\n"
+}
