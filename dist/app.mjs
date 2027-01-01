@@ -22,7 +22,7 @@ function render(r){
   $("request-box").hidden=!r.draft_request;$("request").textContent=r.draft_request;
   $("audit").replaceChildren();for(const a of r.audit){const item=el("div","","audit"),body=el("div");item.append(el("span","","dot"));body.append(el("strong",a.action),el("small",a.detail+" · "+a.evidence));item.append(body);$("audit").append(item)}
 }
-function verify(){try{$("error").hidden=true;const csv=$("attachment").value;if(csv.length>100000)throw Error("CSV exceeds the demo limit.");render(assess(current,csv.trim()?[{id:accepted&&accepted.csv===csv?"Reviewed-report.csv":"Reply-attachment.csv",csv}]:[]));verifiedExtraction=accepted&&accepted.csv===csv?{mode:accepted.sourceMode,model:accepted.model,reviewed:true,rows:accepted.review.rows}:null}catch(e){$("error").textContent=e.message;$("error").hidden=false}}
+function verify(showFeedback=false){try{$("verifyFeedback").hidden=true;$("error").hidden=true;const csv=$("attachment").value;if(csv.length>100000)throw Error("CSV exceeds the demo limit.");render(assess(current,csv.trim()?[{id:accepted&&accepted.csv===csv?"Reviewed-report.csv":"Reply-attachment.csv",csv}]:[]));verifiedExtraction=accepted&&accepted.csv===csv?{mode:accepted.sourceMode,model:accepted.model,reviewed:true,rows:accepted.review.rows}:null;if(showFeedback){$("verifyFeedback").textContent=statuses[result.status][0]+" · "+fmt(result.verified_total)+" supported · "+fmt(result.difference)+" unreconciled. "+(result.issues.length?result.issues[0].detail:"Send to an authorized administrator for review.");$("verifyFeedback").hidden=false}}catch(e){$("error").textContent=e.message;$("error").hidden=false}}
 function invalidateExtraction({dropAccepted=true}={}){
  extractionVersion++;proposal=null;$("extractionResult").hidden=true;$("approval").hidden=true;$("reviewed").checked=false;$("accept").disabled=true;
  if(dropAccepted&&accepted){if($("attachment").value===accepted.csv)$("attachment").value="";accepted=null;verify()}
@@ -67,7 +67,7 @@ async function extractReport(){
  }catch(e){if(version===extractionVersion){target.textContent="Extraction stopped: "+e.message;target.hidden=false}}
  finally{$("extract").disabled=false}
 }
-function acceptCandidate(){
+function acceptCandidate(){$("verifyFeedback").hidden=true;
  if(!proposal?.review.valid||!$("reviewed").checked||proposal.reply!==$("reply").value||proposal.document!==$("documentText").value)return;
  accepted={...proposal,csv:proposal.review.csv};$("attachment").value=accepted.csv;verifiedExtraction=null;render(assess(current));
  $("approval").hidden=true;$("extractionResult").append(el("p","Candidate copied to CSV. Click Verify evidence to reconcile the case.","good"));
@@ -82,11 +82,11 @@ const actual=data.fixtures.map(f=>({case:f.case.case_id,scenario:f.case.name,exp
 $("pass").textContent=passed+"/"+actual.length;$("evalHead").textContent=passed+"/"+actual.length;$("falseReady").textContent=falseReady+"/"+nonready;for(const x of actual)$("evalList").append(el("div",(x.expected===x.actual?"✓ ":"✗ ")+x.case+" · "+x.scenario,"audit"));
 if(passed!==report.passed||falseReady!==report.false_ready)throw Error("Browser results differ from checked-in evaluation.");
 $("cases").value="C02";select();calc();statusAI()}catch(e){$("error").textContent="Unable to load demo: "+e.message;$("error").hidden=false}}
-$("cases").addEventListener("change",select);$("resetTop").addEventListener("click",()=>{$("cases").value="C02";select()});$("clear").addEventListener("click",clear);$("sample").addEventListener("click",()=>{clear();$("reply").value=data.sample_reply;$("attachment").value=data.sample_attachment;$("advice").hidden=true});$("assess").addEventListener("click",verify);$("interpret").addEventListener("click",()=>{$("advice").textContent="Rule-based triage: "+replyCue($("reply").value);$("advice").hidden=false});$("download").addEventListener("click",()=>{if(!result)return;const blob=new Blob([JSON.stringify({synthetic:true,case_id:current.case_id,contract_id:current.contract_id,project_id:current.project_id,result,extraction_provenance:verifiedExtraction},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=current.case_id+"-evidence.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});for(const id of ["n","minutes","cost"])$(id).addEventListener("input",calc);
+$("cases").addEventListener("change",select);$("resetTop").addEventListener("click",()=>{$("cases").value="C02";select()});$("clear").addEventListener("click",clear);$("sample").addEventListener("click",()=>{clear();$("reply").value=data.sample_reply;$("attachment").value=data.sample_attachment;$("advice").hidden=true});$("assess").addEventListener("click",()=>verify(true));$("interpret").addEventListener("click",()=>{$("advice").textContent="Rule-based triage: "+replyCue($("reply").value);$("advice").hidden=false});$("download").addEventListener("click",()=>{if(!result)return;const blob=new Blob([JSON.stringify({synthetic:true,case_id:current.case_id,contract_id:current.contract_id,project_id:current.project_id,result,extraction_provenance:verifiedExtraction},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=current.case_id+"-evidence.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});for(const id of ["n","minutes","cost"])$(id).addEventListener("input",calc);
 $("loadReport").addEventListener("click",loadReport);
 $("extract").addEventListener("click",extractReport);
 $("reviewed").addEventListener("change",()=>{$("accept").disabled=!$("reviewed").checked});
 $("accept").addEventListener("click",acceptCandidate);
 for(const id of ["reply","documentText"])$(id).addEventListener("input",()=>invalidateExtraction());
-$("attachment").addEventListener("input",()=>{if(accepted&&accepted.csv!==$("attachment").value){accepted=null;invalidateExtraction({dropAccepted:false})}verifiedExtraction=null;render(assess(current))});
+$("attachment").addEventListener("input",()=>{$("verifyFeedback").hidden=true;if(accepted&&accepted.csv!==$("attachment").value){accepted=null;invalidateExtraction({dropAccepted:false})}verifiedExtraction=null;render(assess(current))});
 init();
