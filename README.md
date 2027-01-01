@@ -10,7 +10,7 @@ A closeout analyst must reconcile a subcontractor's declared payroll with docume
 
 The [interactive demo](https://closeout-agent-demo.leanmandrill64.chatgpt.site) uses entirely synthetic data.
 
-1. Open the "Missing September payroll" case. Apex Electrical declared $100,000, but only $60,000 is supported by July and August evidence.
+1. Open the "Missing September payroll" case. Apex Electrical declared $100,000, but only $60,000 is supported by August and October evidence.
 2. Load the sample reply and CSV, then verify the evidence. The correct $40,000 September record moves the case to READY_FOR_REVIEW.
 3. Try the wrong-project and conflicting-evidence cases. They remain blocked.
 4. Download the evidence audit and inspect the reason codes.
@@ -46,3 +46,7 @@ The authored synthetic regression suite currently passes 25/25 checks, with zero
 The public demo uses deterministic rules and heuristic reply triage, not a hosted LLM. It does not connect to carrier systems, send emails, extract real PDF documents, issue policies, or close accounts. The optional local AI adapter requires the operator's own API credentials and has not been validated against a live model in this project.
 
 This prototype is not affiliated with Pace or an insurer. All cases, organizations, identifiers, and payroll records in the demo are synthetic. The business-value calculator is illustrative, not a measured customer ROI.
+
+## Underlying workflow reference
+
+The evidence checklist is informed by the [LAUSD OCIP V Insurance Manual, rev. 1.9, printed pp. 12–14](https://media.edlio.net/cb7654ce/164cd5ba/b6b6c283/cd872193a0534164afeedad2646ca695?_=OCIP+WTW+MANUAL+07.24.26.pdf#page=13). The rules in this prototype are an interpretation for a synthetic contract, not a full implementation of a real programme.
